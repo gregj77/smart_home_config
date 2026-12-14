@@ -1,14 +1,9 @@
 logging:
   level:
-    com.gcs: DEBUG
+    com.gcs: WARN
 ports:
   entries:
     - name: /dev/ttyUSB0
-      baudRate: 9600
-      dataBits: 8
-      parity: NONE
-      stopBits: STOPBITS_1
-    - name: /dev/ttyUSB1
       baudRate: 9600
       dataBits: 8
       parity: NONE
@@ -31,8 +26,3 @@ devices:
       serialPort: /dev/ttyUSB0
       deviceFunctions: [TOTAL_POWER, EXPORT_POWER, IMPORT_POWER, CURRENT_POWER, CURRENT_VOLTAGE_PHASE1, CURRENT_VOLTAGE_PHASE2, CURRENT_VOLTAGE_PHASE3, CURRENT_AMPERAGE_PHASE1, CURRENT_AMPERAGE_PHASE2, CURRENT_AMPERAGE_PHASE3]
       deviceCommands: []
-    - name: WaterTank
-      id: 77
-      serialPort: /dev/ttyUSB1
-      deviceFunctions: [WATER_TANK_STATUS, WATER_TANK_RULE_MASKS, WATER_TANK_RULE_STATE, WATER_TANK_MIN_TEMP_CFG, WATER_TANK_HIGH_PROD_CFG, WATER_TANK_HOT_WATER_BOOST_CFG, WATER_TANK_LOW_TEMP_BOOST_CFG, WATER_TANK_DISPLAY_CFG, WATER_TANK_BOILER_CFG, WATER_TANK_SYSTEM_CFG]
-      deviceCommands: [UPDATE_WATER_TANK_RULES, TRIGGER_WATER_TANK_RULES, CANCEL_WATER_TANK_RULES, NOTIFY_WATER_TANK_WITH_ENERGY_BALANCE, WRITE_WATER_TANK_CFG, RESET_WATER_TANK_CFG]
