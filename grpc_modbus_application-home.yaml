@@ -26,3 +26,17 @@ devices:
       serialPort: /dev/ttyUSB0
       deviceFunctions: [TOTAL_POWER, EXPORT_POWER, IMPORT_POWER, CURRENT_POWER, CURRENT_VOLTAGE_PHASE1, CURRENT_VOLTAGE_PHASE2, CURRENT_VOLTAGE_PHASE3, CURRENT_AMPERAGE_PHASE1, CURRENT_AMPERAGE_PHASE2, CURRENT_AMPERAGE_PHASE3]
       deviceCommands: []
+
+# Water-tank controller (ESP32) reached directly over Modbus TCP on the LAN.
+# It serves the same register map as the RS485 variant - no serial port involved,
+# so it does not appear under "ports". The unit id (77) must be the one the ESP32
+# echoes back on the MBAP header, otherwise the device health check reports DOWN.
+tcp-devices:
+  entries:
+    - name: WaterTank
+      id: 77
+      host: 192.168.2.202
+      port: 502
+      deviceFunctions: [WATER_TANK_STATUS, WATER_TANK_RULE_MASKS, WATER_TANK_RULE_STATE, WATER_TANK_MIN_TEMP_CFG, WATER_TANK_HIGH_PROD_CFG, WATER_TANK_HOT_WATER_BOOST_CFG, WATER_TANK_LOW_TEMP_BOOST_CFG, WATER_TANK_DISPLAY_CFG, WATER_TANK_BOILER_CFG, WATER_TANK_SYSTEM_CFG]
+      deviceCommands: [UPDATE_WATER_TANK_RULES, TRIGGER_WATER_TANK_RULES, CANCEL_WATER_TANK_RULES, NOTIFY_WATER_TANK_WITH_ENERGY_BALANCE, WRITE_WATER_TANK_CFG, RESET_WATER_TANK_CFG]
+
