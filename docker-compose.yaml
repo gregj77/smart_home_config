@@ -106,6 +106,30 @@ services:
       timeout: 10s
       retries: 5
       start_period: 30s
+  gowater:
+    image: pejs77/gowater:v0.1.11
+    restart: always
+    # The image runs as appuser (uid 10001); gid 1001 is the group owning /data on
+    # the host, so the schedule files stay writable from outside the container too.
+    user: "10001:1001"
+    ports:
+      - "12080:8088"  # dashboard + REST API
+      - "12091:9091"  # Prometheus metrics
+    environment:
+      - "GOWATER_GRPC_HOST=rs485-to-grpc"   # same gRPC endpoint smart-home uses
+      - "GOWATER_GRPC_PORT=9090"
+      - "GOWATER_SCHEDULES_DIR=/home/appuser/schedules"
+      - "TZ=Europe/Warsaw"
+    volumes:
+      - "gowater_schedules:/home/appuser/schedules"
+    depends_on:
+      - "rs485-to-grpc"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://gowater:8088/health >/dev/null || exit 1"]
+      interval: 90s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
   next-cloud:
     image: nextcloud:35.0.3
     restart: always
@@ -173,3 +197,9 @@ volumes:
       o: bind
       type: none
       device: /data/var/rs485
+  gowater_schedules:
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: /data/var/gowater_schedules

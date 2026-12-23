@@ -19,6 +19,15 @@ scrape_configs:
       - targets: ["smart-home:8080"]
         labels:
           application: "smarthome"
+  - job_name: "gowater"
+    metrics_path: /metrics
+    # Tank status is refreshed every 60s and the energy balance every 45s, so 30s
+    # keeps the series fresh without doubling the sample volume.
+    scrape_interval: 30s
+    static_configs:
+      - targets: ["gowater:9091"]
+        labels:
+          application: "gowater"
   - job_name: "grafana"
     metrics_path: /grafana/metrics
     static_configs:
