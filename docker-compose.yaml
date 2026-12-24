@@ -8,6 +8,7 @@ services:
       - /data/certbot/www:/var/www/certbot
       - /data/smart_home_config/smarthome_entryform:/var/www/smarthome/entryform
       - /data/smart_home_config/nginx:/usr/share/nginx/html
+      - /data/secrets/nginx_wt.htpasswd:/etc/nginx/.htpasswd_wt:ro
     ports:
       - "80:80"
       - "443:443"
