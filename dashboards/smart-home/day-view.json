@@ -5,8 +5,8 @@
     "name": "sydu2Spnk",
     "namespace": "default",
     "uid": "K2b1pczabFXXLjmdxEfiixHXle9OPRcy0fQgyXCedbkX",
-    "resourceVersion": "1682155930000020",
-    "generation": 3,
+    "resourceVersion": "1798109945297996",
+    "generation": 4,
     "creationTimestamp": "2022-05-14T21:58:26Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "5"
@@ -16,11 +16,11 @@
       "grafana.app/folder": "GJS1knX7z",
       "grafana.app/managedBy": "classic-file-provisioning",
       "grafana.app/managerId": "default",
-      "grafana.app/sourceChecksum": "665bf6c878dc0a2fc477ef3b4af46b06",
-      "grafana.app/sourcePath": "smart-home/day-view.json",
-      "grafana.app/sourceTimestamp": "1682155933",
-      "grafana.app/updatedBy": "provisioning:",
-      "grafana.app/updatedTimestamp": "2023-04-22T09:32:15Z",
+      "grafana.app/sourceChecksum": "5df1e9b5755d699fd1a727ed357e7afa",
+      "grafana.app/sourcePath": "/grafana_dashboards/smart-home/day-view.json",
+      "grafana.app/sourceTimestamp": "1798109934000",
+      "grafana.app/updatedBy": "access-policy:service",
+      "grafana.app/updatedTimestamp": "2026-12-24T10:59:05Z",
       "grafana.app/folderTitle": "smart-home",
       "grafana.app/folderUrl": "/grafana/dashboards/f/GJS1knX7z/smart-home"
     }
@@ -534,7 +534,9 @@
                   "multiLane": false
                 },
                 "legend": {
-                  "calcs": [],
+                  "calcs": [
+                    "lastNotNull"
+                  ],
                   "displayMode": "list",
                   "placement": "bottom",
                   "showLegend": true
